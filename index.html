@@ -15,43 +15,53 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%;background:#0c1014;color:#fff;font-family:Outfit,system-ui,-apple-system,sans-serif}
-  .bg{position:fixed;inset:0;background:#0c1014 url("foto.jpg") center top/cover no-repeat}
-  @media (max-aspect-ratio:3/4){.bg{background-size:100% auto}}
-  .bg::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-    box-shadow:inset 0 0 120px 30px rgba(0,0,0,.55);background:radial-gradient(120% 80% at 50% 35%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%)}
-  .bg::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,rgba(12,16,20,.15) 0%,rgba(12,16,20,0) 30%,rgba(12,16,20,.55) 62%,rgba(12,16,20,.95) 100%)}
-  main{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;
-    padding:24px 18px max(28px,env(safe-area-inset-bottom));max-width:520px;margin:0 auto}
-  .card{background:rgba(30,34,40,.45);border:1px solid rgba(255,255,255,.14);border-radius:28px;
-    padding:26px 22px 24px;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
-    box-shadow:0 20px 60px rgba(0,0,0,.45)}
+  .ambient{position:fixed;inset:-40px;background:url("foto.jpg") center/cover;filter:blur(38px) saturate(120%) brightness(.55);transform:scale(1.1);z-index:0}
+  .ambient::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 30%,rgba(12,16,20,.15),rgba(12,16,20,.75))}
+  main{z-index:1;position:relative;height:100vh;height:100dvh;display:flex;flex-direction:column;
+    padding:max(14px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom));max-width:520px;margin:0 auto;gap:14px}
+  .photo{position:relative;flex:1 1 auto;min-height:220px;border-radius:26px;overflow:hidden;
+    box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
+  .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+  .photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+    box-shadow:inset 0 0 60px 10px rgba(0,0,0,.45);border-radius:inherit}
+  .card{flex:none;position:relative;background:linear-gradient(160deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.06) 40%,rgba(255,255,255,.04) 100%);
+    border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:24px 22px 22px;
+    backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+    box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.25)}
   h1{font-size:40px;font-weight:700;letter-spacing:-.5px;line-height:1}
   .role{margin-top:6px;font-size:17px;font-weight:500;color:rgba(255,255,255,.75)}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
   .chip{font-size:14px;font-weight:500;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12)}
   .label{margin:22px 0 12px;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.55)}
   .links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;justify-items:center}
-  .links a{display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-decoration:none;
-    font-size:14px;font-weight:500;letter-spacing:.2px;transition:transform .18s ease}
-  .links a:active{transform:scale(.93)}
-  @media (hover:hover){.links a:hover{transform:translateY(-3px)}}
-  .app{position:relative;width:86px;height:86px;border-radius:24px;display:grid;place-items:center;overflow:hidden;
-    box-shadow:0 10px 24px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.12)}
+  .links a{display:flex;flex-direction:column;align-items:center;gap:11px;color:#fff;text-decoration:none;
+    font-size:14px;font-weight:500;letter-spacing:.2px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+  
+  
+  .app{position:relative;width:86px;height:86px;border-radius:24px;display:grid;place-items:center;
+    box-shadow:0 1px 0 rgba(255,255,255,.08),0 6px 10px rgba(0,0,0,.35),0 16px 30px rgba(0,0,0,.45),
+      inset 0 2px 1px rgba(255,255,255,.45),inset 0 -4px 8px rgba(0,0,0,.30),inset 0 0 0 1px rgba(255,255,255,.10);
+    transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+  .app::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+    background:radial-gradient(140% 70% at 50% -10%,rgba(255,255,255,.28) 0%,rgba(255,255,255,.08) 45%,rgba(255,255,255,0) 60%)}
   .app::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-    background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.04) 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.12) 100%)}
-  .app svg{width:46px;height:46px;position:relative;z-index:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+    background:radial-gradient(120% 90% at 50% 110%,rgba(0,0,0,.25),rgba(0,0,0,0) 60%)}
+  .app svg{width:46px;height:46px;position:relative;z-index:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35)) drop-shadow(0 6px 8px rgba(0,0,0,.2))}
+  .links a:active .app{transform:translateY(2px) scale(.96);box-shadow:0 2px 4px rgba(0,0,0,.4),0 6px 12px rgba(0,0,0,.35),inset 0 2px 1px rgba(255,255,255,.35),inset 0 -2px 6px rgba(0,0,0,.3)}
+  @media (hover:hover){.links a:hover .app{transform:translateY(-4px) rotateX(8deg)}}
+  .links{perspective:600px}
   .tiktok{background:radial-gradient(120% 120% at 30% 10%,#2a2a2a 0%,#050505 60%)}
   .youtube{background:linear-gradient(180deg,#ffffff,#ececec)}
-  .youtube svg{width:52px;height:52px;filter:none}
+  .youtube svg{width:52px;height:52px;filter:drop-shadow(0 2px 2px rgba(150,0,0,.25))}
   .strava{background:linear-gradient(160deg,#ff7a2f 0%,#fc4c02 55%,#e14200 100%)}
   .instagram{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
-  footer{text-align:center;margin-top:18px;font-size:12px;color:rgba(255,255,255,.4)}
+  footer{text-align:center;margin-top:2px;font-size:12px;color:rgba(255,255,255,.4)}
 </style>
 </head>
 <body>
-<div class="bg"></div>
+<div class="ambient"></div>
 <main>
+  <div class="photo"><img src="foto.jpg" alt="Joshua"></div>
   <section class="card">
     <h1>Joshua</h1>
     <p class="role">Hybrid Athlete · Consistency is key</p>
