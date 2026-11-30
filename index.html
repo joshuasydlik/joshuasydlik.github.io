@@ -98,17 +98,18 @@ for (const k of sichtbar) {
   nav.appendChild(a);
 }
 /* Foto so platzieren: kleiner Abstand über dem Kopf, untere Hand knapp über der Karte */
-const BILD = { breite: 1512, hoehe: 2016, kopf: 645, hand: 1440, mitteX: 850 };
+const BILD = { breite: 1512, hoehe: 2016, kopf: 445, hand: 1310, mitteX: 815, koerperBreite: 900 };
 const img = document.getElementById("bild"), karte = document.querySelector(".card");
 function platzieren(){
   const vw = innerWidth, kTop = karte.getBoundingClientRect().top;
   const luft = Math.max(18, kTop * 0.06);
   let k = (kTop - 2*luft) / (BILD.hand - BILD.kopf);
+  k = Math.min(k, vw / BILD.koerperBreite);   // ganzer Oberkörper inkl. Arme bleibt sichtbar
   k = Math.max(k, vw / BILD.breite);
   const w = BILD.breite*k, h = BILD.hoehe*k;
   let left = vw/2 - BILD.mitteX*k; left = Math.min(0, Math.max(vw - w, left));
   img.style.width = w+"px"; img.style.height = h+"px";
-  img.style.left = left+"px"; img.style.top = (luft - BILD.kopf*k)+"px";
+  img.style.left = left+"px"; img.style.top = ((kTop - (BILD.hand - BILD.kopf)*k)/2 - BILD.kopf*k)+"px";
   img.classList.add("ready");
 }
 if (img.complete) platzieren(); else img.onload = platzieren;
